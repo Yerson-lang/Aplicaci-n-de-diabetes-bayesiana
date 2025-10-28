@@ -1,0 +1,9 @@
+Flask
+pandas
+numpy
+scipy
+plotly
+scikit-learn
+matplotlib
+seaborn
+Werkzeug

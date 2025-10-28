@@ -1,0 +1,210 @@
+{% extends "base.html" %} {% block title %}Inicio - Análisis Bayesiano{% endblock %} {% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <span class="badge bg-gradient-primary mb-3 px-3 py-2">
+                        <i class="fas fa-rocket me-2"></i>Proyecto de Inferencia Bayesiana
+                    </span>
+                    <h1 class="display-3 fw-bold mb-4 gradient-text">
+                        Análisis Estadístico Avanzado
+                    </h1>
+                    <p class="lead mb-4 text-muted">
+                        Exploración profunda del <strong>Teorema de Bayes</strong> y comparación entre <strong>Inferencia Paramétrica</strong> y <strong>No Paramétrica</strong> usando datos reales de diabetes.
+                    </p>
+                    <div class="d-flex gap-3 mb-4">
+                        <a href="/parte1" class="btn btn-primary btn-lg shadow-lg">
+                            <i class="fas fa-flask me-2"></i>Paradoja del Falso Positivo
+                        </a>
+                        <a href="/parte2" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-chart-bar me-2"></i>Análisis Estadístico
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image">
+                    <div class="floating-card">
+                        <i class="fas fa-brain fa-10x text-primary opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">¿Qué incluye este proyecto?</h2>
+            <p class="lead text-muted">Dos partes fundamentales de análisis estadístico</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Parte 1 -->
+            <div class="col-md-6">
+                <div class="feature-card h-100">
+                    <div class="feature-icon bg-gradient-primary">
+                        <i class="fas fa-flask fa-3x"></i>
+                    </div>
+                    <h3 class="fw-bold mb-3">Parte 1: Paradoja del Falso Positivo</h3>
+                    <p class="text-muted mb-4">
+                        Demostración del Teorema de Bayes aplicado a pruebas diagnósticas. Descubre por qué una prueba con 95% de sensibilidad y 98% de especificidad puede dar más del 95% de falsos positivos.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Teorema de Bayes paso a paso</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Análisis de glucosa como prueba diagnóstica</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Matriz de confusión interactiva</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Explicación detallada de la paradoja</li>
+                    </ul>
+                    <a href="/parte1" class="btn btn-primary mt-3">
+                        Explorar Parte 1 <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Parte 2 -->
+            <div class="col-md-6">
+                <div class="feature-card h-100">
+                    <div class="feature-icon bg-gradient-success">
+                        <i class="fas fa-chart-bar fa-3x"></i>
+                    </div>
+                    <h3 class="fw-bold mb-3">Parte 2: Inferencia Paramétrica vs No Paramétrica</h3>
+                    <p class="text-muted mb-4">
+                        Comparación exhaustiva entre ambos enfoques estadísticos usando datos reales de glucosa. Análisis completo con tests de normalidad, bootstrap y kernel density estimation.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Inferencia Paramétrica (Normal)</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Inferencia No Paramétrica (Bootstrap + KDE)</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Tests de normalidad (Shapiro-Wilk, K-S)</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Recomendaciones basadas en datos</li>
+                    </ul>
+                    <a href="/parte2" class="btn btn-success mt-3">
+                        Explorar Parte 2 <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Dataset Info Section -->
+<section class="dataset-section py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="display-5 fw-bold mb-4">Datos Reales de Kaggle</h2>
+                <p class="lead text-muted mb-4">
+                    Utilizamos el <strong>Pima Indians Diabetes Database</strong>, un dataset clásico en machine learning médico con 768 pacientes y 8 características clínicas.
+                </p>
+                <div class="dataset-stats">
+                    <div class="stat-item" id="total-samples-stat">
+                        <i class="fas fa-users fa-2x text-primary mb-2"></i>
+                        <h3 class="fw-bold mb-0">---</h3>
+                        <p class="text-muted mb-0">Pacientes</p>
+                    </div>
+                    <div class="stat-item" id="diabetes-cases-stat">
+                        <i class="fas fa-heartbeat fa-2x text-danger mb-2"></i>
+                        <h3 class="fw-bold mb-0">---</h3>
+                        <p class="text-muted mb-0">Con Diabetes</p>
+                    </div>
+                    <div class="stat-item" id="prevalence-stat">
+                        <i class="fas fa-percentage fa-2x text-success mb-2"></i>
+                        <h3 class="fw-bold mb-0">---</h3>
+                        <p class="text-muted mb-0">Prevalencia</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-4">
+                        <h5 class="card-title fw-bold mb-3">
+                            <i class="fas fa-table me-2"></i>Características del Dataset
+                        </h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><strong>Pregnancies:</strong> Número de embarazos</li>
+                            <li class="list-group-item"><strong>Glucose:</strong> Concentración de glucosa</li>
+                            <li class="list-group-item"><strong>BloodPressure:</strong> Presión arterial</li>
+                            <li class="list-group-item"><strong>SkinThickness:</strong> Grosor de la piel</li>
+                            <li class="list-group-item"><strong>Insulin:</strong> Nivel de insulina</li>
+                            <li class="list-group-item"><strong>BMI:</strong> Índice de masa corporal</li>
+                            <li class="list-group-item"><strong>DiabetesPedigreeFunction:</strong> Función genética</li>
+                            <li class="list-group-item"><strong>Age:</strong> Edad del paciente</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Criterios de Evaluación -->
+<section class="criteria-section py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">Criterios de Evaluación</h2>
+            <p class="lead text-muted">Cómo se evalúa este proyecto</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="criteria-card">
+                    <div class="criteria-percentage">30%</div>
+                    <h5 class="fw-bold">Teorema de Bayes</h5>
+                    <p class="text-muted">Correcta aplicación del Teorema de Bayes</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="criteria-card">
+                    <div class="criteria-percentage">20%</div>
+                    <h5 class="fw-bold">Calidad de Datos</h5>
+                    <p class="text-muted">Realismo y calidad de los datos utilizados</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="criteria-card">
+                    <div class="criteria-percentage">20%</div>
+                    <h5 class="fw-bold">Explicación</h5>
+                    <p class="text-muted">Claridad en la explicación de la paradoja</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="criteria-card">
+                    <div class="criteria-percentage">20%</div>
+                    <h5 class="fw-bold">Comparación Inferencia</h5>
+                    <p class="text-muted">Efectividad en la comparación paramétrica vs no paramétrica</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="criteria-card">
+                    <div class="criteria-percentage">10%</div>
+                    <h5 class="fw-bold">Presentación</h5>
+                    <p class="text-muted">Usabilidad y presentación de la solución</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Cargar estadísticas del dataset
+    document.addEventListener('DOMContentLoaded', function() {
+        fetch('/api/dataset/info')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('total-samples-stat').querySelector('h3').textContent =
+                        data.data.total_samples;
+                    document.getElementById('diabetes-cases-stat').querySelector('h3').textContent =
+                        data.data.diabetes_cases;
+                    document.getElementById('prevalence-stat').querySelector('h3').textContent =
+                        (data.data.prevalence * 100).toFixed(2) + '%';
+                }
+            })
+            .catch(error => console.error('Error:', error));
+    });
+</script>
+{% endblock %}

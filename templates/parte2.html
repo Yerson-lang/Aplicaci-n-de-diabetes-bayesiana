@@ -1,0 +1,397 @@
+{% extends "base.html" %} {% block title %}Parte 2 - Inferencia Estadística{% endblock %} {% block content %}
+<div class="container-fluid py-5">
+    <div class="container">
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <span class="badge bg-gradient-success mb-3 px-4 py-2 fs-6">
+                <i class="fas fa-chart-bar me-2"></i>PARTE 2
+            </span>
+            <h1 class="display-4 fw-bold gradient-text mb-3">
+                Inferencia Paramétrica vs No Paramétrica
+            </h1>
+            <p class="lead" style="color: #475569 !important;">
+                Comparacion exhaustiva entre dos enfoques fundamentales de la estadistica inferencial, usando datos reales de glucosa del dataset de diabetes.
+            </p>
+        </div>
+
+        <!-- Theory Cards -->
+        <div class="row mb-5">
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-lg border-0 h-100 theory-card parametric-card">
+                    <div class="card-header bg-gradient-primary text-white py-3">
+                        <h4 class="mb-0"><i class="fas fa-chart-line me-2"></i>Inferencia Paramétrica</h4>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-3">¿Qué es?</h5>
+                        <p class="text-muted">
+                            Asume que los datos siguen una <strong>distribución específica</strong> (como la Normal) y estima los parámetros de esa distribución (μ, σ).
+                        </p>
+
+                        <h5 class="fw-bold mb-3 mt-4">Características:</h5>
+                        <ul class="custom-list">
+                            <li><i class="fas fa-check text-success me-2"></i>Requiere supuestos distribucionales</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Mayor poder estadístico si los supuestos son correctos</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Intervalos de confianza más estrechos</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Usa distribución t de Student</li>
+                        </ul>
+
+                        <h5 class="fw-bold mb-3 mt-4">Fórmulas clave:</h5>
+                        <div class="formula-box">
+                            <p class="mb-2"><strong>Media:</strong> μ̂ = (1/n) Σ xᵢ</p>
+                            <p class="mb-2"><strong>Desviación:</strong> σ̂ = √[(1/(n-1)) Σ (xᵢ - μ̂)²]</p>
+                            <p class="mb-0"><strong>IC(μ):</strong> μ̂ ± t(α/2, n-1) × (σ̂/√n)</p>
+                        </div>
+
+                        <div class="alert alert-primary mt-3 mb-0">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Ejemplo:</strong> Asumir que la glucosa sigue Normal(μ, σ²)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-lg border-0 h-100 theory-card nonparametric-card">
+                    <div class="card-header bg-gradient-success text-white py-3">
+                        <h4 class="mb-0"><i class="fas fa-bootstrap me-2"></i>Inferencia No Paramétrica</h4>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-3">¿Qué es?</h5>
+                        <p class="text-muted">
+                            <strong>No asume ninguna distribución específica</strong>. Usa técnicas como Bootstrap y Kernel Density Estimation para estimar propiedades sin supuestos distribucionales.
+                        </p>
+
+                        <h5 class="fw-bold mb-3 mt-4">Características:</h5>
+                        <ul class="custom-list">
+                            <li><i class="fas fa-check text-success me-2"></i>No requiere supuestos distribucionales</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Robusta ante outliers y asimetría</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Usa remuestreo (Bootstrap)</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Kernel Density Estimation (KDE)</li>
+                        </ul>
+
+                        <h5 class="fw-bold mb-3 mt-4">Técnicas clave:</h5>
+                        <div class="formula-box">
+                            <p class="mb-2"><strong>Bootstrap:</strong> Remuestreo con reemplazo</p>
+                            <p class="mb-2"><strong>KDE:</strong> f̂(x) = (1/nh) Σ K((x - xᵢ)/h)</p>
+                            <p class="mb-0"><strong>IC:</strong> [percentil(α/2), percentil(1-α/2)]</p>
+                        </div>
+
+                        <div class="alert alert-success mt-3 mb-0">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Ejemplo:</strong> Bootstrap con 10,000 remuestras
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis Section -->
+        <div class="card shadow-lg border-0 mb-4">
+            <div class="card-header bg-dark text-white py-3">
+                <h4 class="mb-0"><i class="fas fa-microscope me-2"></i>Análisis Comparativo Interactivo</h4>
+            </div>
+            <div class="card-body p-4">
+                <div class="row">
+                    <div class="col-lg-8 mb-4">
+                        <h5 class="fw-bold mb-3">Selecciona el grupo de datos a analizar:</h5>
+                        <div class="btn-group w-100" role="group" id="outcome-filter-group">
+                            <input type="radio" class="btn-check" name="outcome-filter" id="outcome-all" value="all" checked>
+                            <label class="btn btn-outline-primary" for="outcome-all">
+                                <i class="fas fa-users me-2"></i>Todos los Pacientes
+                            </label>
+
+                            <input type="radio" class="btn-check" name="outcome-filter" id="outcome-diabetes" value="diabetes">
+                            <label class="btn btn-outline-danger" for="outcome-diabetes">
+                                <i class="fas fa-heartbeat me-2"></i>Con Diabetes
+                            </label>
+
+                            <input type="radio" class="btn-check" name="outcome-filter" id="outcome-no-diabetes" value="no_diabetes">
+                            <label class="btn btn-outline-success" for="outcome-no-diabetes">
+                                <i class="fas fa-check-circle me-2"></i>Sin Diabetes
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 mb-4">
+                        <h5 class="fw-bold mb-3">Nivel de Confianza:</h5>
+                        <select class="form-select form-select-lg" id="confidence-level-select">
+                            <option value="0.90">90%</option>
+                            <option value="0.95" selected>95%</option>
+                            <option value="0.99">99%</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-lg w-100" id="analyze-btn">
+                    <i class="fas fa-play-circle me-2"></i>Realizar Análisis Comparativo
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="text-center py-5 d-none" id="analysis-loading">
+            <div class="spinner-border text-primary" role="status" style="width: 4rem; height: 4rem;">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+            <p class="mt-3 text-muted fs-5">Ejecutando análisis estadístico...</p>
+            <p class="text-muted">Bootstrap (10,000 iteraciones) + Tests de Normalidad + KDE</p>
+        </div>
+
+        <!-- Results Container -->
+        <div id="results-section" style="display: none;">
+            <!-- Recommendation Alert -->
+            <div class="alert alert-dismissible fade show shadow-lg mb-4" role="alert" id="recommendation-alert">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-trophy fa-3x me-3" id="recommendation-icon"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h4 class="alert-heading mb-2" id="recommendation-title">Recomendación</h4>
+                        <p class="mb-2 fw-bold fs-5" id="recommendation-method"></p>
+                        <p class="mb-0" id="recommendation-reason"></p>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <!-- Summary Statistics -->
+            <div class="card shadow-lg border-0 mb-4">
+                <div class="card-header bg-gradient-info text-white py-3">
+                    <h4 class="mb-0"><i class="fas fa-table me-2"></i>Resumen Estadístico</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-2">
+                            <div class="stat-box">
+                                <i class="fas fa-hashtag text-primary mb-2"></i>
+                                <h4 class="mb-0" id="stat-n">---</h4>
+                                <p class="text-muted mb-0">n (muestra)</p>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="stat-box">
+                                <i class="fas fa-chart-line text-success mb-2"></i>
+                                <h4 class="mb-0" id="stat-mean">---</h4>
+                                <p class="text-muted mb-0">Media</p>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="stat-box">
+                                <i class="fas fa-divide text-info mb-2"></i>
+                                <h4 class="mb-0" id="stat-median">---</h4>
+                                <p class="text-muted mb-0">Mediana</p>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="stat-box">
+                                <i class="fas fa-wave-square text-warning mb-2"></i>
+                                <h4 class="mb-0" id="stat-std">---</h4>
+                                <p class="text-muted mb-0">Desv. Est.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="stat-box">
+                                <i class="fas fa-arrow-down text-danger mb-2"></i>
+                                <h4 class="mb-0" id="stat-min">---</h4>
+                                <p class="text-muted mb-0">Mínimo</p>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="stat-box">
+                                <i class="fas fa-arrow-up text-success mb-2"></i>
+                                <h4 class="mb-0" id="stat-max">---</h4>
+                                <p class="text-muted mb-0">Máximo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Comparison Plot -->
+            <div class="card shadow-lg border-0 mb-4">
+                <div class="card-body p-0">
+                    <div id="comparison-plot" style="width: 100%; height: 900px;"></div>
+                </div>
+            </div>
+
+            <!-- Detailed Comparison Table -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card shadow border-0 h-100">
+                        <div class="card-header bg-gradient-primary text-white">
+                            <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Inferencia Paramétrica</h5>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-hover">
+                                <tbody>
+                                    <tr>
+                                        <th>Método</th>
+                                        <td id="param-method">Distribución Normal</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Media (μ̂)</th>
+                                        <td id="param-mean">---</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Desv. Est. (σ̂)</th>
+                                        <td id="param-std">---</td>
+                                    </tr>
+                                    <tr>
+                                        <th>IC 95% (Media)</th>
+                                        <td id="param-ci-mean">---</td>
+                                    </tr>
+                                    <tr>
+                                        <th>IC 95% (Desv. Est.)</th>
+                                        <td id="param-ci-std">---</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Test Shapiro-Wilk</th>
+                                        <td id="param-shapiro">---</td>
+                                    </tr>
+                                    <tr>
+                                        <th>¿Es Normal?</th>
+                                        <td id="param-is-normal">---</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card shadow border-0 h-100">
+                        <div class="card-header bg-gradient-success text-white">
+                            <h5 class="mb-0"><i class="fas fa-bootstrap me-2"></i>Inferencia No Paramétrica</h5>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-hover">
+                                <tbody>
+                                    <tr>
+                                        <th>Método</th>
+                                        <td id="nonparam-method">Bootstrap + KDE</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Media</th>
+                                        <td id="nonparam-mean">---</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Mediana</th>
+                                        <td id="nonparam-median">---</td>
+                                    </tr>
+                                    <tr>
+                                        <th>IC 95% (Media Bootstrap)</th>
+                                        <td id="nonparam-ci-mean">---</td>
+                                    </tr>
+                                    <tr>
+                                        <th>IC 95% (Mediana Bootstrap)</th>
+                                        <td id="nonparam-ci-median">---</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Iteraciones Bootstrap</th>
+                                        <td id="nonparam-bootstrap-n">---</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Desv. Est. (Bootstrap)</th>
+                                        <td id="nonparam-std">---</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Insights -->
+            <div class="card shadow-lg border-0 mb-4">
+                <div class="card-header bg-gradient-dark text-white py-3">
+                    <h4 class="mb-0"><i class="fas fa-balance-scale me-2"></i>Comparación y Conclusiones</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="comparison-metric">
+                                <i class="fas fa-ruler-horizontal text-primary fa-2x mb-2"></i>
+                                <h5>Amplitud IC (Paramétrica)</h5>
+                                <h3 id="ci-width-param">---</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="comparison-metric">
+                                <i class="fas fa-ruler-horizontal text-success fa-2x mb-2"></i>
+                                <h5>Amplitud IC (No Paramétrica)</h5>
+                                <h3 id="ci-width-nonparam">---</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="comparison-metric">
+                                <i class="fas fa-percentage text-info fa-2x mb-2"></i>
+                                <h5>Solapamiento de ICs</h5>
+                                <h3 id="ci-overlap">---</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h5 class="fw-bold mb-3">Ventajas del Método Recomendado:</h5>
+                    <ul class="advantages-list" id="advantages-list">
+                        <!-- Se llenará dinámicamente -->
+                    </ul>
+
+                    <div class="alert alert-info mt-4 mb-0">
+                        <h5 class="alert-heading"><i class="fas fa-graduation-cap me-2"></i>Conclusión Académica</h5>
+                        <p id="academic-conclusion" class="mb-0">
+                            <!-- Se llenará dinámicamente -->
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mathematical Formulas Reference -->
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-gradient-secondary text-white py-3">
+                    <h4 class="mb-0"><i class="fas fa-square-root-alt me-2"></i>Referencia Matemática</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="fw-bold text-primary mb-3">Fórmulas Paramétricas</h5>
+                            <div class="formula-reference">
+                                <p><strong>Estimador de la media:</strong></p>
+                                <code>μ̂ = (1/n) Σ xᵢ</code>
+
+                                <p class="mt-3"><strong>Estimador de la desviación estándar:</strong></p>
+                                <code>σ̂ = √[(1/(n-1)) Σ (xᵢ - μ̂)²]</code>
+
+                                <p class="mt-3"><strong>Intervalo de confianza para μ:</strong></p>
+                                <code>IC(μ) = μ̂ ± t(α/2, n-1) × (σ̂/√n)</code>
+
+                                <p class="mt-3"><strong>PDF Normal:</strong></p>
+                                <code>f(x) = (1/σ√(2π)) exp(-(x-μ)²/(2σ²))</code>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="fw-bold text-success mb-3">Fórmulas No Paramétricas</h5>
+                            <div class="formula-reference">
+                                <p><strong>Bootstrap (remuestreo):</strong></p>
+                                <code>X* ~ F̂ₙ (con reemplazo)</code>
+
+                                <p class="mt-3"><strong>Kernel Density Estimation:</strong></p>
+                                <code>f̂(x) = (1/nh) Σᵢ K((x - xᵢ)/h)</code>
+
+                                <p class="mt-3"><strong>IC Bootstrap (percentiles):</strong></p>
+                                <code>IC = [percentil(α/2), percentil(1-α/2)]</code>
+
+                                <p class="mt-3"><strong>Donde:</strong></p>
+                                <code>K = función kernel (Gaussiano)<br>h = ancho de banda (bandwidth)</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/parte2.js') }}"></script>
+{% endblock %}
